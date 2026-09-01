@@ -37,7 +37,7 @@ type ErrorResponse struct {
 
 type ViaCEPResponse struct {
 	Localidade string `json:"localidade"`
-	Erro       bool   `json:"erro"`
+	Erro       string `json:"erro"`
 }
 
 type WeatherAPIResponse struct {
@@ -128,7 +128,7 @@ func fetchCityFromViaCEP(ctx context.Context, cep string) (string, error) {
 		return "", err
 	}
 
-	if viaCEPResp.Erro || viaCEPResp.Localidade == "" {
+	if viaCEPResp.Erro == "true" || viaCEPResp.Localidade == "" {
 		span.SetAttributes(attribute.String("error", errNotFound.msg))
 		return "", errNotFound
 	}

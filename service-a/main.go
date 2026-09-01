@@ -117,8 +117,8 @@ func handleCEP(w http.ResponseWriter, r *http.Request) {
 	if err := json.Unmarshal(cepRaw, &cepStr); err != nil {
 		span.SetAttributes(attribute.String("error", "cep must be a string"))
 		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusUnprocessableEntity)
-		json.NewEncoder(w).Encode(ErrorResponse{Message: "invalid zipcode"})
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(ErrorResponse{Message: "can not find zipcode"})
 		return
 	}
 
